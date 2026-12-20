@@ -1,216 +1,347 @@
-import { Link } from "react-router-dom";
+import React from "react";
 import "./Home.css";
-
-import earthquakeImage from "../assets/disasters/earthquake.jpg";
-import floodImage from "../assets/disasters/flood.jpg";
-import cycloneImage from "../assets/disasters/cyclone.jpg";
-import fireImage from "../assets/disasters/fire.jpg";
-
-const disasters = [
-  {
-    id: "earthquake",
-    number: "01",
-    label: "GROUND SHAKING",
-    title: "EARTHQUAKE",
-    description:
-      "Learn what causes earthquakes and what you should do before, during and after strong ground shaking.",
-    image: earthquakeImage,
-  },
-  {
-    id: "flood",
-    number: "02",
-    label: "RISING WATER",
-    title: "FLOOD",
-    description:
-      "Understand flood risks, warning signs, evacuation procedures and how to protect yourself and your family.",
-    image: floodImage,
-  },
-  {
-    id: "cyclone",
-    number: "03",
-    label: "EXTREME STORM",
-    title: "CYCLONE",
-    description:
-      "Prepare for powerful winds, heavy rainfall, storm surges and other dangers caused by cyclones.",
-    image: cycloneImage,
-  },
-  {
-    id: "fire",
-    number: "04",
-    label: "RAPID SPREAD",
-    title: "FIRE",
-    description:
-      "Learn fire prevention, evacuation procedures and the essential actions to take during a fire emergency.",
-    image: fireImage,
-  },
-];
 
 function Home() {
   return (
-    <main className="home-page">
+    <div className="home-page">
 
-      {/* =========================
-          HERO
-      ========================== */}
+      {/* ================= NAVBAR ================= */}
+      <nav className="navbar">
 
-      <section className="home-hero">
+        <div className="logo">
+          🚨 <span>Disaster</span> Ready
+        </div>
 
-        <div className="hero-grid" />
+        <div className="nav-links">
+          <a href="#home">HOME</a>
+          <a href="#about">ABOUT</a>
+          <a href="#risks">KNOW YOUR RISKS</a>
+          <a href="#prepare">PREPARE</a>
+          <a href="#involved">GET INVOLVED</a>
+          <a href="#resources">RESOURCES</a>
 
-        <div className="hero-glow" />
+          <button className="donate-btn">
+            DONATE ❤️
+          </button>
+        </div>
 
-        <div className="hero-inner">
+      </nav>
 
-          <div className="hero-badge">
-            <span />
-            DISASTER AWARENESS PLATFORM
-          </div>
 
-          <h1 className="hero-title">
-            <span className="solid-text">BE READY.</span>
-            <span className="outline-text">STAY SAFE.</span>
-          </h1>
+      {/* ================= HERO SECTION ================= */}
+      <section
+        id="home"
+        className="hero-section"
+        style={{
+          backgroundImage: "url('/rescue-bg.png')",
+        }}
+      >
 
-          <p className="hero-description">
-            Understand disaster risks, learn life-saving safety measures
-            and prepare yourself before an emergency happens.
+        {/* Dark overlay */}
+        <div className="hero-overlay"></div>
+
+        <div className="hero-content">
+
+          <p className="hero-label">
+            DISASTER AWARENESS
           </p>
 
-          <div className="hero-actions">
+          <h1>
+            BE PREPARED.
+            <br />
+            STAY SAFE.
+            <br />
+            <span>BUILD TOGETHER.</span>
+          </h1>
 
-            <Link to="/disasters" className="hero-primary">
-              Explore Disasters
-              <span>→</span>
-            </Link>
+          <p className="hero-text">
+            Disasters can strike anywhere, anytime.
+            <br />
+            But together, we can save lives and
+            <br />
+            build stronger, safer communities.
+          </p>
 
-            <Link to="/safety-guide" className="hero-secondary">
-              Safety Guide
-            </Link>
+          <div className="hero-buttons">
 
-          </div>
+            <button className="prepare-button">
+              🛡️ GET PREPARED TODAY
+            </button>
 
-          <div className="hero-scroll">
-            <span className="scroll-line" />
-            <span>SCROLL TO EXPLORE</span>
+            <button className="watch-button">
+              ▶ WATCH VIDEO
+            </button>
+
           </div>
 
         </div>
+
       </section>
 
 
-      {/* =========================
-          DISASTER SECTION
-      ========================== */}
+      {/* ================= STATISTICS ================= */}
+      <section className="statistics">
 
-      <section className="disaster-section">
-
-        <div className="section-heading">
-
+        <div className="stat">
+          <div className="stat-icon">⚠️</div>
           <div>
-            <span className="section-label">
-              KNOW THE RISKS
-            </span>
-
-            <h2>
-              DISASTER
-              <br />
-              <span>AWARENESS</span>
-            </h2>
+            <h3>328</h3>
+            <p>Disasters This Year</p>
           </div>
-
-          <p>
-            Explore the most common natural and emergency hazards.
-            Learn what to expect and how to respond when an emergency strikes.
-          </p>
-
         </div>
 
+        <div className="stat">
+          <div className="stat-icon">👥</div>
+          <div>
+            <h3>1.2M+</h3>
+            <p>Communities Impacted</p>
+          </div>
+        </div>
 
-        {/* DISASTER CARDS */}
+        <div className="stat">
+          <div className="stat-icon">🤝</div>
+          <div>
+            <h3>15K+</h3>
+            <p>Volunteers Ready</p>
+          </div>
+        </div>
+
+        <div className="stat">
+          <div className="stat-icon">📋</div>
+          <div>
+            <h3>850K+</h3>
+            <p>People Trained</p>
+          </div>
+        </div>
+
+      </section>
+
+
+      {/* ================= DISASTERS ================= */}
+      <section id="risks" className="risks-section">
+
+        <p className="section-label">
+          KNOW YOUR RISKS
+        </p>
+
+        <h2>
+          KNOWLEDGE. PREPARATION. ACTION.
+        </h2>
+
+        <p className="section-text">
+          Explore essential information and tools to help you
+          and your loved ones prepare for any disaster.
+        </p>
+
 
         <div className="disaster-grid">
 
-          {disasters.map((disaster) => (
+          {/* CYCLONE */}
+          <div className="disaster-card">
 
-            <Link
-              key={disaster.id}
-              to={`/disasters/${disaster.id}`}
-              className="disaster-card"
-            >
-
-              <div className="card-image">
-
-                <img
-                  src={disaster.image}
-                  alt={disaster.title}
-                />
-
-                <div className="image-overlay" />
-
-                <span className="card-number">
-                  {disaster.number}
-                </span>
-
+            <div className="disaster-photo cyclone-photo">
+              <div className="photo-label">
+                🌪️
               </div>
+            </div>
 
-              <div className="card-info">
+            <div className="card-content">
 
-                <span className="card-label">
-                  {disaster.label}
-                </span>
+              <h3>CYCLONE</h3>
 
-                <h3>
-                  {disaster.title}
-                </h3>
+              <p>
+                Learn how to stay safe during strong
+                winds, heavy rainfall and severe storms.
+              </p>
 
-                <p>
-                  {disaster.description}
-                </p>
+              <button>
+                LEARN MORE →
+              </button>
 
-                <div className="card-link">
-                  LEARN SAFETY MEASURES
-                  <span>→</span>
-                </div>
+            </div>
 
+          </div>
+
+
+          {/* EARTHQUAKE */}
+          <div className="disaster-card">
+
+            <div className="disaster-photo earthquake-photo">
+              <div className="photo-label">
+                🌎
               </div>
+            </div>
 
-            </Link>
+            <div className="card-content">
 
-          ))}
+              <h3>EARTHQUAKE</h3>
+
+              <p>
+                Understand earthquake risks and learn
+                what to do before, during and after.
+              </p>
+
+              <button>
+                LEARN MORE →
+              </button>
+
+            </div>
+
+          </div>
+
+
+          {/* FLOOD */}
+          <div className="disaster-card">
+
+            <div className="disaster-photo flood-photo">
+              <div className="photo-label">
+                🌊
+              </div>
+            </div>
+
+            <div className="card-content">
+
+              <h3>FLOOD</h3>
+
+              <p>
+                Learn how to prepare for flooding and
+                protect yourself and your family.
+              </p>
+
+              <button>
+                LEARN MORE →
+              </button>
+
+            </div>
+
+          </div>
+
+
+          {/* FIRE */}
+          <div className="disaster-card">
+
+            <div className="disaster-photo fire-photo">
+              <div className="photo-label">
+                🔥
+              </div>
+            </div>
+
+            <div className="card-content">
+
+              <h3>FIRE</h3>
+
+              <p>
+                Discover fire safety tips and learn
+                how to respond quickly during emergencies.
+              </p>
+
+              <button>
+                LEARN MORE →
+              </button>
+
+            </div>
+
+          </div>
 
         </div>
 
       </section>
 
 
-      {/* =========================
-          BOTTOM CTA
-      ========================== */}
+      {/* ================= PREPARE SECTION ================= */}
+      <section id="prepare" className="prepare-section">
 
-      <section className="home-cta">
+        <div className="prepare-content">
 
-        <div>
-
-          <span className="section-label">
-            PREPARE BEFORE IT HAPPENS
-          </span>
+          <p className="section-label">
+            BE READY
+          </p>
 
           <h2>
-            KNOWLEDGE
+            PREPARE BEFORE
             <br />
-            <span>CAN SAVE LIVES.</span>
+            DISASTER STRIKES.
           </h2>
+
+          <p>
+            Having an emergency plan and disaster kit
+            can make a life-saving difference.
+          </p>
+
+          <button className="orange-button">
+            CREATE YOUR PLAN →
+          </button>
 
         </div>
 
-        <Link to="/safety-guide" className="cta-button">
-          View Safety Guide
-          <span>→</span>
-        </Link>
+        <div className="prepare-box">
+
+          <div className="prepare-icon">
+            🎒
+          </div>
+
+          <h3>
+            EMERGENCY KIT
+          </h3>
+
+          <p>
+            Water, food, first-aid supplies,
+            flashlight and essential medicines.
+          </p>
+
+        </div>
 
       </section>
 
-    </main>
+
+      {/* ================= ABOUT ================= */}
+      <section id="about" className="about-section">
+
+        <p className="section-label">
+          ABOUT DISASTER READY
+        </p>
+
+        <h2>
+          PREPARATION SAVES LIVES.
+        </h2>
+
+        <p>
+          Disaster Ready is an awareness platform designed
+          to help people understand disaster risks, learn
+          safety procedures and become better prepared for
+          emergencies.
+        </p>
+
+      </section>
+
+
+      {/* ================= FOOTER ================= */}
+      <footer id="resources" className="footer">
+
+        <div className="footer-logo">
+          🚨 Disaster Ready
+        </div>
+
+        <p>
+          Be prepared. Stay safe. Build together.
+        </p>
+
+        <div className="footer-links">
+
+          <a href="#home">Home</a>
+          <a href="#risks">Disasters</a>
+          <a href="#prepare">Prepare</a>
+          <a href="#about">About</a>
+
+        </div>
+
+        <p className="copyright">
+          © 2026 Disaster Ready. All Rights Reserved.
+        </p>
+
+      </footer>
+
+    </div>
   );
 }
 

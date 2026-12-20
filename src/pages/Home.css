@@ -1,593 +1,913 @@
-/* =========================================================
-   HOME PAGE
-========================================================= */
+/* =========================================
+   RESET
+========================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #06131d;
+  color: white;
+}
+
+
+/* =========================================
+   MAIN PAGE
+========================================= */
 
 .home-page {
-  min-height: 100vh;
-  background: #050505;
-  color: #ffffff;
-  overflow-x: hidden;
-}
-
-/* =========================================================
-   HERO
-========================================================= */
-
-.hero {
-  position: relative;
-  min-height: calc(100vh - 92px);
   width: 100%;
-  overflow: hidden;
-  background:
-    radial-gradient(
-      circle at 50% 25%,
-      rgba(150, 25, 20, 0.18),
-      transparent 38%
-    ),
-    #050505;
+  overflow-x: hidden;
+  background: #06131d;
 }
 
-/* subtle grid */
 
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+/* =========================================
+   NAVBAR
+========================================= */
 
-  background-image:
-    linear-gradient(
-      rgba(255, 255, 255, 0.035) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.035) 1px,
-      transparent 1px
-    );
+.navbar {
+  height: 82px;
 
-  background-size: 80px 80px;
-  mask-image: linear-gradient(
-    to bottom,
-    black 0%,
-    rgba(0, 0, 0, 0.7) 60%,
-    transparent 100%
-  );
+  background: #071723;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 5.5%;
+
+  position: relative;
+  z-index: 100;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-/* =========================================================
-   HERO IMAGE
-========================================================= */
 
-.hero-collage {
-  position: absolute;
-  inset: 0;
+/* Logo */
+
+.logo {
+  color: white;
+
+  font-size: 27px;
+
+  font-weight: 800;
+
+  white-space: nowrap;
+}
+
+.logo span {
+  color: white;
+}
+
+
+/* Navigation */
+
+.nav-links {
+  display: flex;
+
+  align-items: center;
+
+  gap: 32px;
+}
+
+.nav-links a {
+  color: white;
+
+  text-decoration: none;
+
+  font-size: 14px;
+
+  font-weight: 800;
+
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #ff5a1f;
+}
+
+
+/* Donate */
+
+.donate-btn {
+  border: none;
+
+  background: #ff5a1f;
+
+  color: white;
+
+  padding: 17px 25px;
+
+  border-radius: 5px;
+
+  font-size: 14px;
+
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.donate-btn:hover {
+  transform: translateY(-2px);
+
+  background: #ff4010;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero-section {
+  position: relative;
+
+  min-height: 760px;
+
+  width: 100%;
 
   background-size: cover;
+
   background-position: center;
+
   background-repeat: no-repeat;
 
-  opacity: 0.08;
-  filter: saturate(0.8) contrast(1.1);
+  display: flex;
 
-  pointer-events: none;
+  align-items: center;
+
+  overflow: hidden;
 }
+
+
+/* Dark image overlay */
 
 .hero-overlay {
   position: absolute;
+
   inset: 0;
+
+  z-index: 1;
 
   background:
     linear-gradient(
-      to bottom,
-      rgba(5, 5, 5, 0.8) 0%,
-      rgba(5, 5, 5, 0.92) 50%,
-      #050505 100%
+      90deg,
+      rgba(3, 12, 20, 0.92) 0%,
+      rgba(3, 12, 20, 0.78) 35%,
+      rgba(3, 12, 20, 0.45) 65%,
+      rgba(3, 12, 20, 0.15) 100%
     );
-
-  pointer-events: none;
 }
 
-/* =========================================================
-   HERO CONTENT
-========================================================= */
+
+/* Hero content */
 
 .hero-content {
   position: relative;
+
   z-index: 2;
 
-  width: min(1200px, calc(100% - 48px));
-  margin: 0 auto;
+  width: 100%;
 
-  padding-top: 70px;
+  max-width: 1350px;
 
-  text-align: center;
+  margin: auto;
+
+  padding: 80px 6%;
 }
 
-/* =========================================================
-   BADGE
-========================================================= */
 
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
+/* Small title */
 
-  padding: 14px 24px;
+.hero-label {
+  color: white;
 
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 999px;
+  font-size: 21px;
 
-  background: rgba(255, 255, 255, 0.035);
-  backdrop-filter: blur(12px);
+  margin-bottom: 18px;
 
-  color: #ffffff;
-
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 13px;
-  font-weight: 800;
-
-  letter-spacing: 4px;
+  font-weight: 500;
 }
 
-.badge-dot {
-  width: 10px;
-  height: 10px;
 
-  border-radius: 50%;
+/* Main heading */
 
-  background: #ff4438;
+.hero-content h1 {
+  color: white;
 
-  box-shadow:
-    0 0 12px rgba(255, 68, 56, 0.8);
-}
+  font-size: clamp(55px, 6.5vw, 95px);
 
-/* =========================================================
-   MAIN HEADING
-========================================================= */
+  line-height: 0.98;
 
-.hero h1 {
-  margin: 65px auto 0;
-
-  max-width: 1200px;
-
-  font-family:
-    Impact,
-    Haettenschweiler,
-    "Arial Narrow Bold",
-    Arial,
-    sans-serif;
-
-  font-size: clamp(82px, 10vw, 170px);
   font-weight: 900;
 
-  line-height: 0.82;
-  letter-spacing: -5px;
+  letter-spacing: -4px;
 
-  text-transform: uppercase;
-
-  color: #ffffff;
-
-  text-align: center;
+  margin: 0;
 }
 
-.hero h1 span {
-  display: block;
-
-  margin-top: 8px;
-
-  color: transparent;
-
-  -webkit-text-stroke: 2px #ffffff;
-
-  text-shadow: none;
-}
-/* =========================================================
-   DESCRIPTION
-========================================================= */
-
-.hero-description {
-  width: min(760px, 100%);
-
-  margin: 55px auto 0;
-
-  color: rgba(255, 255, 255, 0.72);
-
-  font-family:
-    Inter,
-    Arial,
-    Helvetica,
-    sans-serif;
-
-  font-size: 18px;
-  line-height: 1.7;
-
-  text-align: center;
+.hero-content h1 span {
+  color: #ff571c;
 }
 
-/* =========================================================
-   BUTTONS
-========================================================= */
+
+/* Description */
+
+.hero-text {
+  color: white;
+
+  font-size: 20px;
+
+  line-height: 1.65;
+
+  margin-top: 35px;
+
+  max-width: 600px;
+}
+
+
+/* Buttons */
 
 .hero-buttons {
   display: flex;
-  justify-content: center;
-  align-items: center;
 
-  gap: 16px;
+  gap: 17px;
 
-  margin-top: 38px;
+  margin-top: 36px;
 }
 
-.primary-button,
-.secondary-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 30px;
+.hero-buttons button {
+  padding: 17px 27px;
 
-  min-height: 66px;
-  padding: 0 34px;
+  border-radius: 7px;
 
-  border-radius: 18px;
+  font-size: 15px;
 
-  text-decoration: none;
-
-  font-family:
-    Arial,
-    Helvetica,
-    sans-serif;
-
-  font-size: 17px;
   font-weight: 800;
 
-  transition:
-    transform 0.25s ease,
-    background 0.25s ease,
-    border-color 0.25s ease;
+  cursor: pointer;
+
+  transition: 0.3s;
 }
 
-.primary-button {
-  min-width: 315px;
 
-  background: #ffffff;
-  color: #080808;
+/* Prepare */
 
-  border: 1px solid #ffffff;
+.prepare-button {
+  background: #ffb91f;
+
+  border: 2px solid #ffb91f;
+
+  color: #101010;
 }
 
-.primary-button span {
-  font-size: 26px;
-  font-weight: 400;
+.prepare-button:hover {
+  background: #ff8c00;
+
+  border-color: #ff8c00;
+
+  transform: translateY(-2px);
 }
 
-.secondary-button {
-  min-width: 200px;
 
-  background: rgba(255, 255, 255, 0.02);
-  color: #ffffff;
+/* Watch */
 
-  border: 1px solid rgba(255, 255, 255, 0.25);
+.watch-button {
+  background: rgba(0, 0, 0, 0.2);
+
+  border: 2px solid white;
+
+  color: white;
 }
 
-.primary-button:hover,
-.secondary-button:hover {
-  transform: translateY(-3px);
+.watch-button:hover {
+  background: white;
+
+  color: #071723;
 }
 
-.primary-button:hover {
-  background: #eeeeee;
-}
 
-.secondary-button:hover {
-  border-color: rgba(255, 255, 255, 0.6);
-}
+/* =========================================
+   STATISTICS
+========================================= */
 
-/* =========================================================
-   SCROLL INDICATOR
-========================================================= */
+.statistics {
+  background: #0a1c29;
 
-.scroll-indicator {
-  position: absolute;
-
-  right: 34px;
-  top: 52%;
-
-  z-index: 3;
-
-  display: flex;
-  align-items: center;
-  gap: 18px;
-
-  transform: translateY(-50%);
-
-  writing-mode: vertical-rl;
-
-  color: rgba(255, 255, 255, 0.6);
-
-  font-family:
-    Arial,
-    Helvetica,
-    sans-serif;
-
-  font-size: 11px;
-  font-weight: 700;
-
-  letter-spacing: 5px;
-}
-
-.scroll-line {
-  width: 1px;
-  height: 70px;
-
-  background: #ff4438;
-}
-
-/* =========================================================
-   DISASTER CARDS
-========================================================= */
-
-.disaster-cards {
-  position: relative;
-  z-index: 4;
-
-  width: min(1200px, calc(100% - 48px));
-
-  margin: 70px auto 0;
+  min-height: 115px;
 
   display: grid;
 
-  grid-template-columns:
-    repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(4, 1fr);
 
-  gap: 16px;
+  align-items: center;
+
+  padding: 20px 7%;
+}
+
+.stat {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 15px;
+
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat:last-child {
+  border-right: none;
+}
+
+.stat-icon {
+  font-size: 37px;
+}
+
+.stat h3 {
+  font-size: 28px;
+
+  margin-bottom: 4px;
+}
+
+.stat p {
+  color: #b8c3ca;
+
+  font-size: 12px;
+}
+
+
+/* =========================================
+   RISKS SECTION
+========================================= */
+
+.risks-section {
+  background: #06131d;
+
+  padding: 85px 6%;
+
+  text-align: center;
+}
+
+.section-label {
+  color: #ff571c;
+
+  font-size: 14px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  margin-bottom: 12px;
+}
+
+.risks-section h2 {
+  font-size: 39px;
+
+  font-weight: 900;
+
+  margin-bottom: 15px;
+}
+
+.section-text {
+  color: #b8c3ca;
+
+  max-width: 650px;
+
+  margin: 0 auto 50px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   DISASTER CARDS
+========================================= */
+
+.disaster-grid {
+  max-width: 1300px;
+
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 20px;
 }
 
 .disaster-card {
-  position: relative;
+  background: #0c202d;
 
-  min-height: 145px;
-
-  padding: 22px;
-
-  display: flex;
-  align-items: center;
-  gap: 18px;
-
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 20px;
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.055),
-      rgba(255, 255, 255, 0.015)
-    );
-
-  color: #ffffff;
-
-  text-decoration: none;
+  border-radius: 5px;
 
   overflow: hidden;
 
-  transition:
-    transform 0.25s ease,
-    border-color 0.25s ease,
-    background 0.25s ease;
+  text-align: left;
+
+  transition: 0.3s;
 }
 
 .disaster-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-8px);
 
-  border-color: rgba(255, 255, 255, 0.3);
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.09),
-      rgba(255, 255, 255, 0.025)
-    );
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
 }
 
-/* =========================================================
-   CARD ICON
-========================================================= */
 
-.card-icon {
-  flex-shrink: 0;
+/* Disaster images */
 
-  width: 58px;
-  height: 58px;
+.disaster-photo {
+  height: 210px;
+
+  position: relative;
+
+  background-size: cover;
+
+  background-position: center;
+}
+
+
+/*
+   These are temporary online images
+   for the four disaster cards.
+*/
+
+.cyclone-photo {
+  background-image:
+    linear-gradient(
+      rgba(0, 0, 0, 0.1),
+      rgba(0, 0, 0, 0.2)
+    ),
+    url("https://images.unsplash.com/photo-1561485132-72b9a9c6b5a6?auto=format&fit=crop&w=900&q=80");
+}
+
+.earthquake-photo {
+  background-image:
+    linear-gradient(
+      rgba(0, 0, 0, 0.15),
+      rgba(0, 0, 0, 0.25)
+    ),
+    url("https://images.unsplash.com/photo-1521292270410-a8c4d716d518?auto=format&fit=crop&w=900&q=80");
+}
+
+.flood-photo {
+  background-image:
+    linear-gradient(
+      rgba(0, 0, 0, 0.1),
+      rgba(0, 0, 0, 0.25)
+    ),
+    url("https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=900&q=80");
+}
+
+.fire-photo {
+  background-image:
+    linear-gradient(
+      rgba(0, 0, 0, 0.1),
+      rgba(0, 0, 0, 0.3)
+    ),
+    url("https://images.unsplash.com/photo-1473445361085-b9a07f55608b?auto=format&fit=crop&w=900&q=80");
+}
+
+
+/* Icon on image */
+
+.photo-label {
+  position: absolute;
+
+  bottom: -20px;
+
+  left: 20px;
+
+  width: 55px;
+
+  height: 55px;
+
+  border-radius: 50%;
+
+  background: #071723;
+
+  border: 2px solid #ff571c;
 
   display: flex;
+
   align-items: center;
+
   justify-content: center;
 
-  border-radius: 16px;
-
-  background: rgba(255, 255, 255, 0.07);
-
-  border: 1px solid rgba(255, 255, 255, 0.14);
-
-  font-size: 28px;
+  font-size: 24px;
 }
 
-/* =========================================================
-   CARD CONTENT
-========================================================= */
+
+/* Card content */
 
 .card-content {
-  flex: 1;
-  min-width: 0;
+  padding: 32px 20px 25px;
 }
 
 .card-content h3 {
-  margin: 0 0 7px;
-
-  font-family:
-    Arial,
-    Helvetica,
-    sans-serif;
-
   font-size: 20px;
-  font-weight: 800;
 
-  line-height: 1.1;
-
-  color: #ffffff;
+  margin-bottom: 12px;
 }
 
 .card-content p {
-  margin: 0;
+  color: #aebac2;
 
-  color: rgba(255, 255, 255, 0.58);
+  font-size: 14px;
 
-  font-family:
-    Arial,
-    Helvetica,
-    sans-serif;
+  line-height: 1.5;
 
-  font-size: 13px;
-  line-height: 1.45;
+  min-height: 65px;
 }
 
-/* =========================================================
-   CARD ARROW
-========================================================= */
+.card-content button {
+  margin-top: 20px;
 
-.card-arrow {
-  flex-shrink: 0;
+  padding: 10px 16px;
 
-  font-size: 22px;
+  border: 1px solid #ff571c;
 
-  color: rgba(255, 255, 255, 0.8);
+  background: transparent;
 
-  transition: transform 0.2s ease;
+  color: #ff571c;
+
+  border-radius: 4px;
+
+  font-size: 12px;
+
+  font-weight: 800;
+
+  cursor: pointer;
 }
 
-.disaster-card:hover .card-arrow {
-  transform: translateX(5px);
+.card-content button:hover {
+  background: #ff571c;
+
+  color: white;
 }
 
-/* =========================================================
-   CARD ACCENTS
-========================================================= */
 
-.disaster-card.earthquake {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 120, 80, 0.05);
+/* =========================================
+   PREPARE SECTION
+========================================= */
+
+.prepare-section {
+  background: #0b202d;
+
+  padding: 90px 8%;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 60px;
 }
 
-.disaster-card.flood {
-  box-shadow:
-    inset 0 1px 0 rgba(70, 120, 255, 0.08);
+.prepare-content {
+  max-width: 650px;
 }
 
-.disaster-card.cyclone {
-  box-shadow:
-    inset 0 1px 0 rgba(100, 80, 255, 0.08);
+.prepare-content h2 {
+  font-size: 50px;
+
+  line-height: 1.05;
+
+  margin-bottom: 20px;
 }
 
-.disaster-card.fire {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 80, 40, 0.08);
+.prepare-content p {
+  color: #b8c3ca;
+
+  line-height: 1.6;
+
+  margin-bottom: 25px;
 }
 
-/* =========================================================
+.orange-button {
+  background: #ff571c;
+
+  color: white;
+
+  border: none;
+
+  padding: 16px 24px;
+
+  border-radius: 5px;
+
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+.prepare-box {
+  width: 350px;
+
+  background: #06131d;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  padding: 40px;
+
+  border-radius: 10px;
+
+  text-align: center;
+}
+
+.prepare-icon {
+  font-size: 60px;
+
+  margin-bottom: 15px;
+}
+
+.prepare-box h3 {
+  margin-bottom: 12px;
+}
+
+.prepare-box p {
+  color: #aebac2;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================
+   ABOUT
+========================================= */
+
+.about-section {
+  padding: 90px 8%;
+
+  text-align: center;
+
+  background: #06131d;
+}
+
+.about-section h2 {
+  font-size: 42px;
+
+  margin-bottom: 20px;
+}
+
+.about-section > p:last-child {
+  max-width: 750px;
+
+  margin: auto;
+
+  color: #aebac2;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+  background: #030c13;
+
+  padding: 55px 7%;
+
+  text-align: center;
+}
+
+.footer-logo {
+  font-size: 25px;
+
+  font-weight: 800;
+
+  margin-bottom: 10px;
+}
+
+.footer > p {
+  color: #9ba8b0;
+
+  margin-bottom: 25px;
+}
+
+.footer-links {
+  display: flex;
+
+  justify-content: center;
+
+  gap: 30px;
+
+  margin-bottom: 30px;
+}
+
+.footer-links a {
+  color: white;
+
+  text-decoration: none;
+
+  font-weight: 600;
+}
+
+.footer-links a:hover {
+  color: #ff571c;
+}
+
+.footer .copyright {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+  padding-top: 25px;
+
+  margin-bottom: 0;
+
+  font-size: 12px;
+}
+
+
+/* =========================================
    TABLET
-========================================================= */
+========================================= */
 
-@media (max-width: 1000px) {
-  .hero-content {
-    padding-top: 55px;
+@media (max-width: 1100px) {
+
+  .nav-links {
+    gap: 18px;
   }
 
-  .hero h1 {
-    font-size: clamp(72px, 11vw, 125px);
+  .nav-links a {
+    font-size: 12px;
   }
 
-  .disaster-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .hero-content h1 {
+    font-size: 65px;
   }
 
-  .scroll-indicator {
-    display: none;
+  .disaster-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
+
 }
 
-/* =========================================================
+
+/* =========================================
    MOBILE
-========================================================= */
+========================================= */
 
-@media (max-width: 700px) {
-  .hero {
-    min-height: auto;
+@media (max-width: 750px) {
 
-    padding-bottom: 60px;
+  .navbar {
+    height: auto;
+
+    padding: 20px;
+
+    flex-direction: column;
+
+    gap: 20px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 15px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+  }
+
+  .donate-btn {
+    padding: 12px 18px;
+  }
+
+
+  /* Hero */
+
+  .hero-section {
+    min-height: 700px;
+
+    background-position: 65% center;
   }
 
   .hero-content {
-    width: calc(100% - 32px);
-    padding-top: 45px;
+    padding: 50px 25px;
   }
 
-  .hero-badge {
-    padding: 11px 16px;
-
-    font-size: 10px;
-    letter-spacing: 2px;
+  .hero-label {
+    font-size: 16px;
   }
 
-  .badge-dot {
-    width: 7px;
-    height: 7px;
-  }
+  .hero-content h1 {
+    font-size: 48px;
 
-  .hero h1 {
-    margin-top: 45px;
-
-    font-size: clamp(58px, 17vw, 90px);
-
-    line-height: 0.88;
     letter-spacing: -2px;
   }
 
-  .hero h1 span {
-    margin-top: 5px;
-
-    -webkit-text-stroke: 1.5px #ffffff;
-  }
-
-  .hero-description {
-    margin-top: 35px;
-
-    font-size: 15px;
-    line-height: 1.6;
+  .hero-text {
+    font-size: 17px;
   }
 
   .hero-buttons {
     flex-direction: column;
 
     width: 100%;
-
-    margin-top: 30px;
   }
 
-  .primary-button,
-  .secondary-button {
+  .hero-buttons button {
     width: 100%;
-    min-width: 0;
   }
 
-  .disaster-cards {
-    width: calc(100% - 32px);
 
+  /* Statistics */
+
+  .statistics {
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+
+    padding: 30px 15px;
+  }
+
+  .stat {
+    border-right: none;
+  }
+
+
+  /* Risks */
+
+  .risks-section {
+    padding: 65px 20px;
+  }
+
+  .risks-section h2 {
+    font-size: 30px;
+  }
+
+  .disaster-grid {
     grid-template-columns: 1fr;
-
-    margin-top: 45px;
   }
 
-  .disaster-card {
-    min-height: 125px;
+
+  /* Prepare */
+
+  .prepare-section {
+    flex-direction: column;
+
+    padding: 65px 25px;
+
+    text-align: center;
   }
+
+  .prepare-content h2 {
+    font-size: 38px;
+  }
+
+  .prepare-box {
+    width: 100%;
+  }
+
+
+  /* About */
+
+  .about-section {
+    padding: 65px 25px;
+  }
+
+  .about-section h2 {
+    font-size: 32px;
+  }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 450px) {
+
+  .hero-content h1 {
+    font-size: 40px;
+  }
+
+  .statistics {
+    grid-template-columns: 1fr;
+  }
+
+  .stat {
+    justify-content: flex-start;
+
+    padding-left: 20px;
+  }
+
 }

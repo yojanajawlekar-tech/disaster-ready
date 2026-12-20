@@ -1,53 +1,104 @@
-import { Link } from "react-router-dom";
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import "./Disasters.css";
+
+import cycloneImage from "../assets/cyclone.jpg";
+import earthquakeImage from "../assets/earthquake.jpg";
+import floodImage from "../assets/flood.jpg";
+import fireImage from "../assets/fire.jpg";
+
+const disasters = [
+  {
+    id: "cyclone",
+    title: "CYCLONE",
+    image: cycloneImage,
+    icon: "🌪️",
+    description:
+      "Learn how to stay safe before, during and after a cyclone.",
+  },
+  {
+    id: "earthquake",
+    title: "EARTHQUAKE",
+    image: earthquakeImage,
+    icon: "🌎",
+    description:
+      "Understand earthquake safety and emergency preparedness.",
+  },
+  {
+    id: "flood",
+    title: "FLOOD",
+    image: floodImage,
+    icon: "🌊",
+    description:
+      "Learn what to do before, during and after a flood.",
+  },
+  {
+    id: "fire",
+    title: "FIRE",
+    image: fireImage,
+    icon: "🔥",
+    description:
+      "Learn fire prevention, evacuation and emergency response.",
+  },
+];
 
 function Disasters() {
+  const navigate = useNavigate();
+
+  const openDisaster = (id) => {
+    navigate(`/disasters/${id}`);
+  };
+
   return (
-    <section
-      style={{
-        minHeight: "100vh",
-        padding: "160px 7%",
-        background: "#050505",
-        color: "#fff",
-      }}
-    >
-      <p
-        style={{
-          color: "#ff4938",
-          letterSpacing: "4px",
-          fontWeight: 800,
-        }}
-      >
-        DISASTER LIBRARY
-      </p>
+    <section className="disasters" id="disasters">
 
-      <h1
-        style={{
-          fontFamily: "Space Grotesk, sans-serif",
-          fontSize: "clamp(60px, 9vw, 130px)",
-          lineHeight: 0.9,
-          marginTop: "25px",
-        }}
-      >
-        KNOW THE
-        <br />
-        RISKS.
-      </h1>
+      <div className="section-title">
+        <h2>LEARN • PREPARE • RESPOND</h2>
 
-      <div style={{ marginTop: "60px" }}>
-        <Link
-          to="/disasters/earthquake"
-          style={{
-            color: "#fff",
-            textDecoration: "none",
-            border: "1px solid rgba(255,255,255,.2)",
-            padding: "18px 25px",
-            borderRadius: "12px",
-            display: "inline-block",
-          }}
-        >
-          Explore Earthquake →
-        </Link>
+        <p>KNOW YOUR DISASTERS</p>
+
+        <span>
+          Understand different disasters and learn how to protect
+          yourself, your family and your community.
+        </span>
       </div>
+
+      <div className="disaster-grid">
+
+        {disasters.map((disaster) => (
+          <div className="disaster-card" key={disaster.id}>
+
+            <img
+              src={disaster.image}
+              alt={disaster.title}
+              className="disaster-image"
+            />
+
+            <div className="card-content">
+
+              <div className="card-icon">
+                {disaster.icon}
+              </div>
+
+              <h3>{disaster.title}</h3>
+
+              <p>
+                {disaster.description}
+              </p>
+
+              <button
+                onClick={() => openDisaster(disaster.id)}
+              >
+                LEARN MORE →
+              </button>
+
+            </div>
+
+          </div>
+        ))}
+
+      </div>
+
     </section>
   );
 }

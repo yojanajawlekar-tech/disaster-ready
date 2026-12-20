@@ -1,259 +1,326 @@
-.disasters-page {
+/* =========================================
+   DISASTERS SECTION
+========================================= */
+
+.disasters-section {
+  width: 100%;
   min-height: 100vh;
-
-  padding:
-    160px
-    max(24px, 5vw)
-    100px;
-
-  background:
-    radial-gradient(
-      circle at 80% 20%,
-      rgba(100, 20, 10, 0.12),
-      transparent 35%
-    ),
-    #050505;
+  padding: 100px 7%;
+  background: #06131d;
+  color: white;
+  box-sizing: border-box;
 }
 
-/* ---------------- HEADING ---------------- */
 
-.disasters-heading {
-  width: min(1200px, 100%);
-  margin: 0 auto 70px;
+/* =========================================
+   HEADER
+========================================= */
+
+.disasters-header {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto 60px;
 }
 
-.disasters-heading > p {
-  margin: 0 0 25px;
-
-  color: #ff4d43;
-
-  font-size: 13px;
+.disasters-tagline {
+  margin: 0 0 15px;
+  color: #ff5a1f;
+  font-size: 15px;
   font-weight: 800;
-
-  letter-spacing: 0.35em;
+  letter-spacing: 3px;
 }
 
-.disasters-heading h1 {
+.disasters-header h1 {
   margin: 0;
-
-  font-size: clamp(70px, 9vw, 140px);
-
-  line-height: 0.85;
-
-  letter-spacing: -0.06em;
-
+  color: #ffffff;
+  font-size: clamp(38px, 5vw, 58px);
   font-weight: 900;
+  letter-spacing: 1px;
 }
 
-.disasters-heading h1 span {
-  display: block;
-
-  color: transparent;
-
-  -webkit-text-stroke: 2px #ffffff;
+.disasters-subtitle {
+  margin: 20px auto 0;
+  max-width: 800px;
+  color: #b9c9d8;
+  font-size: 17px;
+  line-height: 1.7;
 }
 
-.disasters-heading > div {
-  max-width: 700px;
 
-  margin-top: 40px;
+/* =========================================
+   GRID
+========================================= */
 
-  color: #9d9d9d;
-
-  font-size: 18px;
-  line-height: 1.6;
-}
-
-/* ---------------- CARDS ---------------- */
-
-.disaster-list {
-  width: min(1400px, 100%);
+.disasters-grid {
+  width: 100%;
+  max-width: 1400px;
   margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+
+/* =========================================
+   CARD
+========================================= */
+
+.disaster-card {
+  background: #0b2030;
+  border: 1px solid #1d3b4d;
+  border-radius: 18px;
+  overflow: hidden;
+
+  min-height: 520px;
 
   display: flex;
   flex-direction: column;
 
-  gap: 18px;
-}
-
-.disaster-card {
-  display: grid;
-
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-
-  min-height: 480px;
-
-  overflow: hidden;
-
-  border: 1px solid rgba(255, 255, 255, 0.13);
-
-  border-radius: 22px;
-
-  background: #0a0a0a;
-
   transition:
+    transform 0.3s ease,
     border-color 0.3s ease,
-    transform 0.3s ease;
+    box-shadow 0.3s ease;
 }
 
 .disaster-card:hover {
-  transform: translateY(-3px);
-
-  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-8px);
+  border-color: #ff5a1f;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
 }
 
-/* ---------------- IMAGE ---------------- */
+
+/* =========================================
+   PHOTO
+========================================= */
+
+.disaster-image-container {
+  width: 100%;
+  height: 235px;
+  overflow: hidden;
+  background: #122b3c;
+}
 
 .disaster-image {
-  position: relative;
+  display: block;
 
-  min-height: 480px;
-
-  overflow: hidden;
-}
-
-.disaster-image::after {
-  content: "";
-
-  position: absolute;
-  inset: 0;
-
-  background:
-    linear-gradient(
-      90deg,
-      transparent 65%,
-      rgba(5, 5, 5, 0.75)
-    );
-}
-
-.disaster-image img {
   width: 100%;
   height: 100%;
 
   object-fit: cover;
 
-  transition: transform 0.6s ease;
+  transition: transform 0.4s ease;
 }
 
-.disaster-card:hover .disaster-image img {
-  transform: scale(1.035);
+.disaster-card:hover .disaster-image {
+  transform: scale(1.08);
 }
 
-.disaster-image span {
-  position: absolute;
 
-  left: 25px;
-  bottom: 25px;
+/* =========================================
+   ICON
+========================================= */
 
-  z-index: 2;
-
-  color: rgba(255, 255, 255, 0.55);
-
-  font-size: 14px;
-  font-weight: 700;
-
-  letter-spacing: 0.15em;
+.disaster-icon {
+  font-size: 42px;
+  padding: 18px 24px 0;
 }
 
-/* ---------------- INFO ---------------- */
 
-.disaster-info {
+/* =========================================
+   CONTENT
+========================================= */
+
+.disaster-content {
+  padding: 0 24px 28px;
+
   display: flex;
   flex-direction: column;
-  justify-content: center;
 
-  padding: 60px;
+  flex: 1;
 }
 
-.disaster-category {
-  margin: 0 0 20px;
-
-  color: #ff4d43;
-
-  font-size: 12px;
-  font-weight: 800;
-
-  letter-spacing: 0.28em;
-}
-
-.disaster-info h2 {
-  margin: 0;
-
-  font-size: clamp(42px, 5vw, 72px);
-
-  line-height: 0.95;
-
-  letter-spacing: -0.04em;
-}
-
-.disaster-description {
-  max-width: 520px;
-
-  margin: 30px 0;
-
-  color: #8f8f8f;
-
-  font-size: 16px;
-
-  line-height: 1.65;
-}
-
-.disaster-info a {
-  width: fit-content;
+.disaster-content h2 {
+  margin: 10px 0 12px;
 
   color: #ffffff;
 
-  text-decoration: none;
-
-  font-size: 13px;
-  font-weight: 700;
-
-  letter-spacing: 0.08em;
-
-  transition: color 0.2s ease;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
 }
 
-.disaster-info a:hover {
-  color: #ff4d43;
+.disaster-content p {
+  margin: 0;
+
+  color: #8ea4b7;
+
+  font-size: 16px;
+  line-height: 1.5;
 }
 
-/* ---------------- RESPONSIVE ---------------- */
 
-@media (max-width: 900px) {
-  .disasters-page {
-    padding-top: 130px;
-  }
+/* =========================================
+   LEARN MORE BUTTON
+========================================= */
 
-  .disaster-card {
-    grid-template-columns: 1fr;
-  }
+.learn-more-btn {
+  align-self: flex-start;
 
-  .disaster-image {
-    min-height: 350px;
-  }
+  margin-top: auto;
+  padding: 12px 18px;
 
-  .disaster-info {
-    padding: 40px;
-  }
+  border: none;
+  border-radius: 5px;
+
+  background: #ff5a1f;
+  color: white;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
 }
 
-@media (max-width: 600px) {
-  .disasters-page {
-    padding:
-      120px
-      18px
-      70px;
+.learn-more-btn:hover {
+  background: #ff7a3d;
+  transform: translateX(4px);
+}
+
+
+/* =========================================
+   PREPARE BOX
+========================================= */
+
+.prepare-box {
+  max-width: 1400px;
+
+  margin: 90px auto 0;
+  padding: 55px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #0d2b3e,
+      #081c2b
+    );
+
+  border-left: 5px solid #ff5a1f;
+  border-radius: 4px;
+}
+
+.prepare-small {
+  margin: 0 0 8px;
+
+  color: #ff5a1f;
+
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.prepare-box h2 {
+  margin: 0 0 15px;
+
+  color: white;
+
+  font-size: clamp(35px, 5vw, 55px);
+  line-height: 1;
+  font-weight: 900;
+}
+
+.prepare-box > p:not(.prepare-small) {
+  max-width: 650px;
+
+  color: #a9bac8;
+
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.prepare-btn {
+  margin-top: 15px;
+
+  padding: 14px 24px;
+
+  border: none;
+  border-radius: 6px;
+
+  background: #ff5a1f;
+  color: white;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition: 0.3s ease;
+}
+
+.prepare-btn:hover {
+  background: #ff7a3d;
+  transform: translateY(-2px);
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .disasters-section {
+    padding: 80px 5%;
   }
 
-  .disasters-heading h1 {
-    font-size: 60px;
+  .disasters-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .disasters-heading > div {
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+  .disasters-section {
+    padding: 70px 5%;
+  }
+
+  .disasters-header {
+    margin-bottom: 40px;
+  }
+
+  .disasters-header h1 {
+    font-size: 36px;
+  }
+
+  .disasters-subtitle {
     font-size: 15px;
   }
 
-  .disaster-info {
-    padding: 30px;
+  .disasters-grid {
+    grid-template-columns: 1fr;
   }
+
+  .disaster-card {
+    min-height: 500px;
+  }
+
+  .disaster-image-container {
+    height: 230px;
+  }
+
+  .prepare-box {
+    margin-top: 60px;
+    padding: 35px 25px;
+  }
+
 }
