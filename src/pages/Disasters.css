@@ -1,0 +1,259 @@
+.disasters-page {
+  min-height: 100vh;
+
+  padding:
+    160px
+    max(24px, 5vw)
+    100px;
+
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(100, 20, 10, 0.12),
+      transparent 35%
+    ),
+    #050505;
+}
+
+/* ---------------- HEADING ---------------- */
+
+.disasters-heading {
+  width: min(1200px, 100%);
+  margin: 0 auto 70px;
+}
+
+.disasters-heading > p {
+  margin: 0 0 25px;
+
+  color: #ff4d43;
+
+  font-size: 13px;
+  font-weight: 800;
+
+  letter-spacing: 0.35em;
+}
+
+.disasters-heading h1 {
+  margin: 0;
+
+  font-size: clamp(70px, 9vw, 140px);
+
+  line-height: 0.85;
+
+  letter-spacing: -0.06em;
+
+  font-weight: 900;
+}
+
+.disasters-heading h1 span {
+  display: block;
+
+  color: transparent;
+
+  -webkit-text-stroke: 2px #ffffff;
+}
+
+.disasters-heading > div {
+  max-width: 700px;
+
+  margin-top: 40px;
+
+  color: #9d9d9d;
+
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* ---------------- CARDS ---------------- */
+
+.disaster-list {
+  width: min(1400px, 100%);
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 18px;
+}
+
+.disaster-card {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+
+  min-height: 480px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.13);
+
+  border-radius: 22px;
+
+  background: #0a0a0a;
+
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.disaster-card:hover {
+  transform: translateY(-3px);
+
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* ---------------- IMAGE ---------------- */
+
+.disaster-image {
+  position: relative;
+
+  min-height: 480px;
+
+  overflow: hidden;
+}
+
+.disaster-image::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent 65%,
+      rgba(5, 5, 5, 0.75)
+    );
+}
+
+.disaster-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform 0.6s ease;
+}
+
+.disaster-card:hover .disaster-image img {
+  transform: scale(1.035);
+}
+
+.disaster-image span {
+  position: absolute;
+
+  left: 25px;
+  bottom: 25px;
+
+  z-index: 2;
+
+  color: rgba(255, 255, 255, 0.55);
+
+  font-size: 14px;
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+}
+
+/* ---------------- INFO ---------------- */
+
+.disaster-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 60px;
+}
+
+.disaster-category {
+  margin: 0 0 20px;
+
+  color: #ff4d43;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  letter-spacing: 0.28em;
+}
+
+.disaster-info h2 {
+  margin: 0;
+
+  font-size: clamp(42px, 5vw, 72px);
+
+  line-height: 0.95;
+
+  letter-spacing: -0.04em;
+}
+
+.disaster-description {
+  max-width: 520px;
+
+  margin: 30px 0;
+
+  color: #8f8f8f;
+
+  font-size: 16px;
+
+  line-height: 1.65;
+}
+
+.disaster-info a {
+  width: fit-content;
+
+  color: #ffffff;
+
+  text-decoration: none;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  letter-spacing: 0.08em;
+
+  transition: color 0.2s ease;
+}
+
+.disaster-info a:hover {
+  color: #ff4d43;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+
+@media (max-width: 900px) {
+  .disasters-page {
+    padding-top: 130px;
+  }
+
+  .disaster-card {
+    grid-template-columns: 1fr;
+  }
+
+  .disaster-image {
+    min-height: 350px;
+  }
+
+  .disaster-info {
+    padding: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .disasters-page {
+    padding:
+      120px
+      18px
+      70px;
+  }
+
+  .disasters-heading h1 {
+    font-size: 60px;
+  }
+
+  .disasters-heading > div {
+    font-size: 15px;
+  }
+
+  .disaster-info {
+    padding: 30px;
+  }
+}
